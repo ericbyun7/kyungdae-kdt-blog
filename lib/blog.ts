@@ -1,0 +1,54 @@
+export type BlogConfig = {
+  id: string; name: string; tagline: string; keyword: string;
+  categories: string[]; accent: string; audience: string;
+};
+const BLOGS: Record<string, BlogConfig> = {
+  "fail-lab": {
+    id: "fail-lab", name: "마이키의 실패연구소",
+    tagline: "시작하기 전에 망할 이유부터 찾는 곳",
+    keyword: "사업 실패 이유",
+    categories: ["창업 전 점검", "앱·서비스", "돈 계산", "계획 점검"],
+    accent: "#FFC400", audience: "창업·앱을 준비하는 사람",
+  },
+  "ai-guide": {
+    id: "ai-guide", name: "마이키의 AI 사용설명서",
+    tagline: "AI를 처음 쓰는 사람을 위한 쉬운 설명",
+    keyword: "AI 활용법",
+    categories: ["질문법", "요약·정리", "확인 습관", "글·표 작업"],
+    accent: "#3B82F6", audience: "AI를 처음 쓰는 사람",
+  },
+  "spending": {
+    id: "spending", name: "마이키의 소비의 기술",
+    tagline: "돈이 새는 곳을 찾는 쉬운 방법",
+    keyword: "돈 아끼는 법",
+    categories: ["구독·고정비", "소비 습관", "돈 관리", "구매 비교"],
+    accent: "#22C55E", audience: "월급·생활비를 관리하는 사람",
+  },
+};
+export function blogConfig(): BlogConfig {
+  return BLOGS[process.env.BLOG_ID || "fail-lab"] || BLOGS["fail-lab"];
+}
+export function siteUrl(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL || "https://maiki-fail-lab.vercel.app").replace(/\/$/, "");
+}
+export const LANDING_URL = "https://kyungdae-kdt.vercel.app";
+export type Post = {
+  id?: string; blog_id: string; slug: string; title: string; description: string;
+  body: string; category: string; tags: string[];
+  status: "draft" | "scheduled" | "published";
+  publish_at: string | null; published_at: string | null;
+  created_at?: string; updated_at?: string;
+};
+export function readingMinutes(body: string): number {
+  return Math.max(1, Math.ceil(body.replace(/\s/g, "").length / 500));
+}
+export function isVisible(p: Post, now = new Date()): boolean {
+  if (p.status === "published") return true;
+  if (p.status === "scheduled" && p.publish_at) return new Date(p.publish_at) <= now;
+  return false;
+}
+export function displayDate(p: Post): string {
+  const d = p.publish_at || p.published_at || p.created_at;
+  if (!d) return "";
+  return new Date(d).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Seoul" });
+}
