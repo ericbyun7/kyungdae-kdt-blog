@@ -101,7 +101,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
               {blog.id === "fail-lab" && (
                 <aside className="featured-cta">
                   <p>읽은 김에, 내 계획이 망할 이유도 먼저 찾아보세요.</p>
-                  <a href={LANDING_URL}>내 계획도 점검하기 →</a>
+                  <a href={`${LANDING_URL}/#demo`}>내 계획도 점검하기 →</a>
                 </aside>
               )}
               {blog.id === "spending" && (
