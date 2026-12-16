@@ -8,7 +8,7 @@ export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: `${blog.name} | ${blog.keyword}`, template: `%s | ${blog.name}` },
-    description: `${blog.tagline}. ${blog.keyword}을 쉬운 말로 정리합니다.`,
+    description: `${blog.tagline}. ${blog.keyword} 이야기를 쉬운 말로 정리합니다.`,
     alternates: { canonical: "/" },
     openGraph: { title: blog.name, description: blog.tagline, url: siteUrl(), siteName: blog.name, locale: "ko_KR", type: "website" },
     robots: { index: true, follow: true },
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="footer-grid">
             <div>
               <Link className="footer-logo" href="/">{blog.name}<span>.</span></Link>
-              <p>{blog.tagline}. {blog.audience}를 위해 {blog.keyword}을 쉬운 말로 정리해요.</p>
+              <p>{blog.tagline}. {blog.audience} 맞춤으로, {blog.keyword} 이야기를 쉬운 말로 정리해요.</p>
             </div>
             <div>
               <h4>주제</h4>

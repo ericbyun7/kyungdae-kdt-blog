@@ -6,7 +6,7 @@ export default function About() {
     <article className="post">
       <h1>{blog.name} 소개</h1>
       <p>{blog.tagline}.</p>
-      <p>{blog.audience}를 위해 {blog.keyword}을 쉬운 말로 정리합니다. 없는 수치나 경험은 만들지 않고, 모르는 건 정보 없음이라고 말합니다.</p>
+      <p>{blog.audience} 맞춤으로, {blog.keyword} 이야기를 쉬운 말로 정리합니다. 없는 수치나 경험은 만들지 않고, 모르는 건 정보 없음이라고 말합니다.</p>
       <p>글은 예약하면 정한 시간 뒤 자동으로 공개됩니다. 새 글 초안은 사람이 확인한 뒤에만 발행합니다.</p>
       <div className="landing-cta">내 계획도 망할 이유부터 점검해보고 싶다면 <a href={LANDING_URL}>마이키 소개 페이지</a>에서 샘플 결과를 눌러보세요.</div>
     </article>

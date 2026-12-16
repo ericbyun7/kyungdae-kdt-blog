@@ -59,7 +59,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       <section className="hero">
         <span className="hero-name">{blog.name}</span>
         <h1>{blog.tagline}</h1>
-        <p>{blog.audience}를 위해 <strong>{blog.keyword}</strong>을 쉬운 말로 정리해요. 모르는 건 정보 없음이라고 솔직히 말해요.</p>
+        <p>{blog.audience} 맞춤으로, <strong>{blog.keyword}</strong> 이야기를 쉬운 말로 정리해요. 모르는 건 정보 없음이라고 솔직히 말해요.</p>
         <div className="chips">
           <span className="chip chip-key">#{blog.keyword}</span>
           {blog.categories.map((c) => (
