@@ -49,6 +49,18 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <h2>바로 복사해서 쓰는 프롬프트</h2>
           <p>아래 문장을 복사해서, 대괄호 안만 내 상황에 맞게 바꾸면 돼요.</p>
           <pre><code>{`너는 [역할]이야. [누가 읽을지]가 읽을 [무엇]을 써줘. 길이는 [숫자]문장으로, 말투는 [쉬운 말/친절하게]로 해줘. 꼭 들어갈 내용: [내용]. 예시는 이 모양으로: [예시]`}</code></pre>
+          <div className="prompt-compare">
+            <div>
+              <h3>그냥 물으면</h3>
+              <p className="q">“안내문 써줘”</p>
+              <p>누가 읽을지 몰라서 길고 딱딱한 글이 나오기 쉬워요.</p>
+            </div>
+            <div>
+              <h3>이렇게 물으면</h3>
+              <p className="q">“처음 오는 손님이 읽을 안내문을 세 문장으로, 쉬운 말로 써줘”</p>
+              <p>읽을 사람과 길이가 정해져서 바로 쓸 수 있는 답이 나와요.</p>
+            </div>
+          </div>
         </aside>
       )}
       <div className="post-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />

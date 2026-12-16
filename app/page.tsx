@@ -108,7 +108,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
                 <aside className="formula-box" aria-label="최종 가격 계산법">
                   <h3>할인율보다 최종 가격으로 비교하세요</h3>
                   <p className="formula">상품값 + 배송비 − 실제 적용 할인 = <strong>최종 가격</strong></p>
-                  <p>두 상품 모두 이 식으로 계산해서, 최종 가격이 낮은 쪽을 고르면 돼요.</p>
+                  <table className="price-compare">
+                    <thead>
+                      <tr><th scope="col">상품</th><th scope="col">계산</th><th scope="col">최종 가격</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">A</th><td>상품값 5만 원 + 배송비 3천 원</td><td>5만 3천 원</td></tr>
+                      <tr className="winner"><th scope="row">B</th><td>상품값 5만 5천 원 − 할인 7천 원</td><td>4만 8천 원</td></tr>
+                    </tbody>
+                  </table>
+                  <p>상품값만 보면 A가 싸 보이지만, 최종 가격은 <strong>B가 5천 원 더 싸요.</strong></p>
                 </aside>
               )}
             </>

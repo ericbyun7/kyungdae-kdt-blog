@@ -146,3 +146,15 @@ label{font-weight:700;font-size:14px}
 .prompt-box h2{margin:0 0 8px;font-size:20px}
 .prompt-box p{margin:0 0 14px;color:#ddd}
 .prompt-box pre{margin:0;background:#262626;border:1px solid #3a3a3a;border-radius:12px;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;line-height:1.7;user-select:all}
+.price-compare{width:100%;border-collapse:collapse;margin:14px 0 10px;font-size:15px}
+.price-compare th,.price-compare td{padding:10px 12px;border:1px solid #eee;text-align:left}
+.price-compare thead th{background:#f6f6f4;color:#555;font-size:13px}
+.price-compare td:last-child{font-weight:800;white-space:nowrap}
+.price-compare tr.winner{background:#f0fdf4}
+.price-compare tr.winner td:last-child{color:#15803d}
+.prompt-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.prompt-compare>div{background:#1c1c1c;border:1px solid #3a3a3a;border-radius:12px;padding:14px 16px}
+.prompt-compare h3{margin:0 0 8px;font-size:15px}
+.prompt-compare p{margin:0 0 6px;font-size:14px}
+.prompt-compare .q{color:#fff;font-weight:700}
+@media(max-width:640px){.prompt-compare{grid-template-columns:1fr}}
