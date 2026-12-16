@@ -4,21 +4,21 @@ export type BlogConfig = {
 };
 const BLOGS: Record<string, BlogConfig> = {
   "fail-lab": {
-    id: "fail-lab", name: "마이키의 실패연구소",
+    id: "fail-lab", name: "Mikey의 실패연구소",
     tagline: "시작하기 전에 망할 이유부터 찾는 곳",
     keyword: "사업 실패 이유",
     categories: ["창업 전 점검", "앱·서비스", "돈 계산", "계획 점검"],
     accent: "#FFC400", audience: "창업·앱을 준비하는 사람",
   },
   "ai-guide": {
-    id: "ai-guide", name: "마이키의 AI 사용설명서",
+    id: "ai-guide", name: "Mikey의 AI 사용설명서",
     tagline: "AI를 처음 쓰는 사람을 위한 쉬운 설명",
     keyword: "AI 활용법",
     categories: ["질문법", "요약·정리", "확인 습관", "글·표 작업"],
     accent: "#3B82F6", audience: "AI를 처음 쓰는 사람",
   },
   "spending": {
-    id: "spending", name: "마이키의 소비의 기술",
+    id: "spending", name: "Mikey의 소비의 기술",
     tagline: "돈이 새는 곳을 찾는 쉬운 방법",
     keyword: "돈 아끼는 법",
     categories: ["구독·고정비", "소비 습관", "돈 관리", "구매 비교"],

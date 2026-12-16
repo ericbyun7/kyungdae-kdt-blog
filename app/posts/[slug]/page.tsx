@@ -30,7 +30,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     "@context": "https://schema.org", "@type": "BlogPosting",
     headline: post.title, description: post.description,
     datePublished: post.publish_at || post.published_at || post.created_at,
-    author: { "@type": "Person", name: "마이키" },
+    author: { "@type": "Person", name: "Mikey" },
     mainEntityOfPage: `${siteUrl()}/posts/${post.slug}`,
   };
   return (
@@ -48,7 +48,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       {post.tags?.length > 0 && (
         <div className="tags">{post.tags.map((t) => <span key={t} className="tag">#{t}</span>)}</div>
       )}
-      <div className="landing-cta"><span>내 계획도 점검해보기 — <a href={LANDING_URL}>마이키 소개 페이지에서 샘플 결과 보기</a></span></div>
+      <div className="landing-cta"><span>내 계획도 점검해보기 — <a href={LANDING_URL}>Mikey 소개 페이지에서 샘플 결과 보기</a></span></div>
       {(prev || next) && (
         <nav className="prev-next" aria-label="이전 글과 다음 글">
           {prev ? (
