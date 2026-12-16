@@ -32,7 +32,7 @@ header.site nav a:hover{background:rgba(255,255,255,.14);opacity:1}
 .cat-chip.on{background:#111;border-color:#111;color:var(--accent)}
 
 /* featured + cards */
-.featured{display:grid;grid-template-columns:1.15fr 1fr;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 6px 28px rgba(0,0,0,.09);transition:transform .18s,box-shadow .18s;margin-bottom:34px}
+.featured{display:grid;grid-template-columns:1.15fr 1fr;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 6px 28px rgba(0,0,0,.09);transition:transform .18s,box-shadow .18s;margin-bottom:16px}
 .featured:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.15)}
 .featured-body{padding:32px 34px;display:flex;flex-direction:column;gap:10px;justify-content:center}
 .featured-tag{align-self:flex-start;background:#111;color:var(--accent);font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px}
@@ -98,7 +98,7 @@ article.post h1{font-size:clamp(30px,4.6vw,44px);line-height:1.28;margin:14px 0 
 
 /* footer */
 footer.site{background:#111;color:#cfcfcf;margin-top:20px;padding:44px 0 34px}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
 .footer-logo{color:#fff;font-weight:900;font-size:20px;text-decoration:none}
 .footer-logo span{color:var(--accent)}
 footer.site p{margin:10px 0 0;font-size:15px;color:#a8a8a8}
@@ -128,3 +128,8 @@ label{font-weight:700;font-size:14px}
   .post-hero{padding:28px 24px 24px}
   .post-body{font-size:17px}
 }
+
+/* 핵심 3줄 요약 */
+.summary-box{background:#fff;border:1px solid #eee;border-left:6px solid var(--accent);border-radius:16px;padding:20px 24px;margin-bottom:34px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.summary-box h3{margin:0 0 10px;font-size:16px}
+.summary-box ol{margin:0;padding-left:20px;color:#444;line-height:1.7}

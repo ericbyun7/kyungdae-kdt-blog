@@ -14,6 +14,23 @@ function Thumb({ blog, post, large }: { blog: BlogConfig; post: Post; large?: bo
   );
 }
 
+function summaryLines(post: Post): string[] {
+  const split = (text: string) =>
+    text
+      .replace(/[#>*`\-]/g, " ")
+      .split(/(?<=[.!?])\s+|,\s*|·\s*/)
+      .map((s) => s.trim().replace(/[.!?]$/, ""))
+      .filter((s) => s.length >= 6);
+  const lines = split(post.description);
+  if (lines.length < 3) {
+    for (const s of split(post.body.replace(/\[[^\]]*\]\([^)]*\)/g, ""))) {
+      if (!lines.some((l) => s.includes(l) || l.includes(s))) lines.push(s);
+      if (lines.length >= 3) break;
+    }
+  }
+  return lines.slice(0, 3);
+}
+
 function Card({ blog, post }: { blog: BlogConfig; post: Post }) {
   return (
     <Link className="card" href={`/posts/${post.slug}`}>
@@ -66,16 +83,26 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       ) : (
         <>
           {featured && (
-            <Link className="featured" href={`/posts/${featured.slug}`}>
-              <Thumb blog={blog} post={featured} large />
-              <div className="featured-body">
-                <span className="featured-tag">가장 최근 글</span>
-                <h2>{featured.title}</h2>
-                <p>{featured.description}</p>
-                <span className="meta">{displayDate(featured)} · 약 {readingMinutes(featured.body)}분 읽기</span>
-                <span className="read-more">글 읽기 →</span>
-              </div>
-            </Link>
+            <>
+              <Link className="featured" href={`/posts/${featured.slug}`}>
+                <Thumb blog={blog} post={featured} large />
+                <div className="featured-body">
+                  <span className="featured-tag">가장 최근 글</span>
+                  <h2>{featured.title}</h2>
+                  <p>{featured.description}</p>
+                  <span className="meta">{displayDate(featured)} · 약 {readingMinutes(featured.body)}분 읽기</span>
+                  <span className="read-more">글 읽기 →</span>
+                </div>
+              </Link>
+              <aside className="summary-box" aria-label="핵심 3줄 요약">
+                <h3>핵심 3줄 요약</h3>
+                <ol>
+                  {summaryLines(featured).map((line, i) => (
+                    <li key={i}>{line}</li>
+                  ))}
+                </ol>
+              </aside>
+            </>
           )}
           {rest.length > 0 && (
             <>

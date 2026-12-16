@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { blogConfig, siteUrl, LANDING_URL } from "@/lib/blog";
+import { blogConfig, siteUrl, LANDING_URL, otherBlogs } from "@/lib/blog";
 import "./globals.css";
 
 export function generateMetadata(): Metadata {
@@ -34,6 +34,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <h4>주제</h4>
               <ul>{blog.categories.map((c) => (
                 <li key={c}><Link href={`/?cat=${encodeURIComponent(c)}`}>{c}</Link></li>
+              ))}</ul>
+            </div>
+            <div>
+              <h4>마이키 블로그 모음</h4>
+              <ul>{otherBlogs().map((b) => (
+                <li key={b.id}><a href={b.url}>{b.name}</a></li>
               ))}</ul>
             </div>
             <div>

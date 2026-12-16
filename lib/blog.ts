@@ -32,6 +32,17 @@ export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://maiki-fail-lab.vercel.app").replace(/\/$/, "");
 }
 export const LANDING_URL = "https://kyungdae-kdt.vercel.app";
+export const BLOG_URLS: Record<string, string> = {
+  "fail-lab": "https://maiki-fail-lab.vercel.app",
+  "ai-guide": "https://maiki-ai-guide.vercel.app",
+  spending: "https://maiki-spending.vercel.app",
+};
+export function otherBlogs(): { id: string; name: string; tagline: string; url: string }[] {
+  const current = blogConfig().id;
+  return Object.values(BLOGS)
+    .filter((b) => b.id !== current)
+    .map((b) => ({ id: b.id, name: b.name, tagline: b.tagline, url: BLOG_URLS[b.id] }));
+}
 export type Post = {
   id?: string; blog_id: string; slug: string; title: string; description: string;
   body: string; category: string; tags: string[];
