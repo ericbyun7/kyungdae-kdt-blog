@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { blogConfig, readingMinutes, displayDate, thumbBackground, type BlogConfig, type Post } from "@/lib/blog";
+import { blogConfig, readingMinutes, displayDate, thumbBackground, LANDING_URL, type BlogConfig, type Post } from "@/lib/blog";
 import { listVisiblePosts } from "@/lib/server";
 
 export const dynamic = "force-dynamic"; // v1: no cache, scheduled test first
@@ -15,20 +15,12 @@ function Thumb({ blog, post, large }: { blog: BlogConfig; post: Post; large?: bo
 }
 
 function summaryLines(post: Post): string[] {
-  const split = (text: string) =>
-    text
-      .replace(/[#>*`\-]/g, " ")
-      .split(/(?<=[.!?])\s+|,\s*|·\s*/)
-      .map((s) => s.trim().replace(/[.!?]$/, ""))
-      .filter((s) => s.length >= 6);
-  const lines = split(post.description);
-  if (lines.length < 3) {
-    for (const s of split(post.body.replace(/\[[^\]]*\]\([^)]*\)/g, ""))) {
-      if (!lines.some((l) => s.includes(l) || l.includes(s))) lines.push(s);
-      if (lines.length >= 3) break;
-    }
-  }
-  return lines.slice(0, 3);
+  // Only complete sentences written in the description count.
+  // Never borrow/truncate body text: if there are not 3, hide the box.
+  const sentences = (post.description.match(/[^.!?]+[.!?]/g) || [])
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 6);
+  return sentences.length >= 3 ? sentences.slice(0, 3) : [];
 }
 
 function Card({ blog, post }: { blog: BlogConfig; post: Post }) {
@@ -51,8 +43,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const active = cat && blog.categories.includes(cat) ? cat : null;
   const shown = active ? posts.filter((p) => p.category === active) : posts;
   const featured = !active && shown.length > 0 ? shown[0] : null;
-  const rest = featured ? shown.slice(1) : shown;
+  const rest = shown; // "모든 글" includes the featured post too
   const countOf = (c: string) => posts.filter((p) => p.category === c).length;
+  const visibleCategories = blog.categories.filter((c) => countOf(c) > 0);
+  const summary = featured ? summaryLines(featured) : [];
 
   return (
     <>
@@ -62,16 +56,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         <p>{blog.audience} 맞춤으로, <strong>{blog.keyword}</strong> 이야기를 쉬운 말로 정리해요. 모르는 건 정보 없음이라고 솔직히 말해요.</p>
         <div className="chips">
           <span className="chip chip-key">#{blog.keyword}</span>
-          {blog.categories.map((c) => (
+          {visibleCategories.map((c) => (
             <span key={c} className="chip">#{c}</span>
           ))}
         </div>
-        <p className="hero-stats">글 {posts.length}개 · 주제 {blog.categories.length}개 · 예약한 시간에 자동으로 공개돼요</p>
+        <p className="hero-stats">글 {posts.length}개 · 주제 {visibleCategories.length}개 · 예약한 시간에 자동으로 공개돼요</p>
       </section>
 
       <nav className="cat-nav" aria-label="카테고리">
         <Link className={active ? "cat-chip" : "cat-chip on"} href="/">전체 {posts.length}</Link>
-        {blog.categories.map((c) => (
+        {visibleCategories.map((c) => (
           <Link key={c} className={active === c ? "cat-chip on" : "cat-chip"} href={`/?cat=${encodeURIComponent(c)}`}>
             {c} {countOf(c)}
           </Link>
@@ -94,14 +88,29 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
                   <span className="read-more">글 읽기 →</span>
                 </div>
               </Link>
-              <aside className="summary-box" aria-label="핵심 3줄 요약">
-                <h3>핵심 3줄 요약</h3>
-                <ol>
-                  {summaryLines(featured).map((line, i) => (
-                    <li key={i}>{line}</li>
-                  ))}
-                </ol>
-              </aside>
+              {summary.length === 3 && (
+                <aside className="summary-box" aria-label="핵심 3줄 요약">
+                  <h3>핵심 3줄 요약</h3>
+                  <ol>
+                    {summary.map((line, i) => (
+                      <li key={i}>{line}</li>
+                    ))}
+                  </ol>
+                </aside>
+              )}
+              {blog.id === "fail-lab" && (
+                <aside className="featured-cta">
+                  <p>읽은 김에, 내 계획이 망할 이유도 먼저 찾아보세요.</p>
+                  <a href={LANDING_URL}>내 계획도 점검하기 →</a>
+                </aside>
+              )}
+              {blog.id === "spending" && (
+                <aside className="formula-box" aria-label="최종 가격 계산법">
+                  <h3>할인율보다 최종 가격으로 비교하세요</h3>
+                  <p className="formula">상품값 + 배송비 − 실제 적용 할인 = <strong>최종 가격</strong></p>
+                  <p>두 상품 모두 이 식으로 계산해서, 최종 가격이 낮은 쪽을 고르면 돼요.</p>
+                </aside>
+              )}
             </>
           )}
           {rest.length > 0 && (

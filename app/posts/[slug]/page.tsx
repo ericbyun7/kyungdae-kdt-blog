@@ -44,6 +44,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <p className="lead">{post.description}</p>
         <p className="meta">{displayDate(post)} · 약 {readingMinutes(post.body)}분 읽기 · {blog.name}</p>
       </div>
+      {blog.id === "ai-guide" && post.slug === "ask-chatgpt-well" && (
+        <aside className="prompt-box" aria-label="바로 복사해서 쓰는 프롬프트">
+          <h2>바로 복사해서 쓰는 프롬프트</h2>
+          <p>아래 문장을 복사해서, 대괄호 안만 내 상황에 맞게 바꾸면 돼요.</p>
+          <pre><code>{`너는 [역할]이야. [누가 읽을지]가 읽을 [무엇]을 써줘. 길이는 [숫자]문장으로, 말투는 [쉬운 말/친절하게]로 해줘. 꼭 들어갈 내용: [내용]. 예시는 이 모양으로: [예시]`}</code></pre>
+        </aside>
+      )}
       <div className="post-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
       {post.tags?.length > 0 && (
         <div className="tags">{post.tags.map((t) => <span key={t} className="tag">#{t}</span>)}</div>

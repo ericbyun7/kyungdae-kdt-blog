@@ -1,5 +1,18 @@
-import { blogConfig, LANDING_URL } from "@/lib/blog";
+import type { Metadata } from "next";
+import { blogConfig, LANDING_URL, siteUrl } from "@/lib/blog";
 export const dynamic = "force-dynamic";
+
+export function generateMetadata(): Metadata {
+  const blog = blogConfig();
+  const title = `${blog.name} 소개`;
+  const description = `${blog.tagline}. ${blog.audience} 맞춤으로 ${blog.keyword} 이야기를 쉬운 말로 정리하는 블로그 소개입니다.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: "/about" },
+    openGraph: { title, description, url: `${siteUrl()}/about`, siteName: blog.name, locale: "ko_KR", type: "website" },
+  };
+}
 export default function About() {
   const blog = blogConfig();
   return (

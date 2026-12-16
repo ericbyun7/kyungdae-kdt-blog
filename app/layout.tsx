@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { blogConfig, siteUrl, LANDING_URL, otherBlogs } from "@/lib/blog";
+import { listVisiblePosts } from "@/lib/server";
 import "./globals.css";
 
 export function generateMetadata(): Metadata {
@@ -14,8 +15,10 @@ export function generateMetadata(): Metadata {
     robots: { index: true, follow: true },
   };
 }
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const blog = blogConfig();
+  const posts = await listVisiblePosts();
+  const visibleCategories = blog.categories.filter((c) => posts.some((p) => p.category === c));
   return (
     <html lang="ko">
       <body style={{ ["--accent" as string]: blog.accent }}>
@@ -32,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div>
               <h4>주제</h4>
-              <ul>{blog.categories.map((c) => (
+              <ul>{visibleCategories.map((c) => (
                 <li key={c}><Link href={`/?cat=${encodeURIComponent(c)}`}>{c}</Link></li>
               ))}</ul>
             </div>

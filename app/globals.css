@@ -133,3 +133,16 @@ label{font-weight:700;font-size:14px}
 .summary-box{background:#fff;border:1px solid #eee;border-left:6px solid var(--accent);border-radius:16px;padding:20px 24px;margin-bottom:34px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
 .summary-box h3{margin:0 0 10px;font-size:16px}
 .summary-box ol{margin:0;padding-left:20px;color:#444;line-height:1.7}
+
+/* featured CTA / formula / prompt */
+.featured-cta{background:linear-gradient(130deg,#141414,#2c2c2c);color:#fff;border-radius:16px;padding:22px 26px;margin-bottom:34px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.featured-cta p{margin:0}
+.featured-cta a{color:var(--accent);font-weight:900;text-decoration:none;white-space:nowrap}
+.formula-box{background:#fff;border:1px solid #eee;border-left:6px solid var(--accent);border-radius:16px;padding:20px 24px;margin-bottom:34px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.formula-box h3{margin:0 0 8px;font-size:16px}
+.formula-box p{margin:0 0 6px;color:#444}
+.formula-box .formula{font-size:20px;font-weight:800;color:#171717;background:#f6f6f4;border-radius:12px;padding:14px 18px;text-align:center}
+.prompt-box{background:#111;color:#fff;border-radius:18px;padding:24px 26px;margin-bottom:30px}
+.prompt-box h2{margin:0 0 8px;font-size:20px}
+.prompt-box p{margin:0 0 14px;color:#ddd}
+.prompt-box pre{margin:0;background:#262626;border:1px solid #3a3a3a;border-radius:12px;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:16px;line-height:1.7;user-select:all}
