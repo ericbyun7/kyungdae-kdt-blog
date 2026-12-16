@@ -29,13 +29,13 @@ export function blogConfig(): BlogConfig {
   return BLOGS[process.env.BLOG_ID || "fail-lab"] || BLOGS["fail-lab"];
 }
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "https://maiki-fail-lab.vercel.app").replace(/\/$/, "");
+  return (process.env.NEXT_PUBLIC_SITE_URL || "https://mikey-fail-lab.vercel.app").replace(/\/$/, "");
 }
 export const LANDING_URL = "https://kyungdae-kdt.vercel.app";
 export const BLOG_URLS: Record<string, string> = {
-  "fail-lab": "https://maiki-fail-lab.vercel.app",
-  "ai-guide": "https://maiki-ai-guide.vercel.app",
-  spending: "https://maiki-spending.vercel.app",
+  "fail-lab": "https://mikey-fail-lab.vercel.app",
+  "ai-guide": "https://mikey-ai-guide.vercel.app",
+  spending: "https://mikey-spending.vercel.app",
 };
 export function otherBlogs(): { id: string; name: string; tagline: string; url: string }[] {
   const current = blogConfig().id;
