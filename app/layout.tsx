@@ -24,7 +24,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav><Link href="/">글 목록</Link><Link href="/about">소개</Link><a href={LANDING_URL}>마이키 소개</a></nav>
         </div></header>
         <main className="wrap">{children}</main>
-        <footer className="site"><div className="wrap">{blog.name} · {blog.audience}를 위한 블로그 · <a href={LANDING_URL}>내 계획도 점검해보기</a></div></footer>
+        <footer className="site"><div className="wrap">
+          <div className="footer-grid">
+            <div>
+              <Link className="footer-logo" href="/">{blog.name}<span>.</span></Link>
+              <p>{blog.tagline}. {blog.audience}를 위해 {blog.keyword}을 쉬운 말로 정리해요.</p>
+            </div>
+            <div>
+              <h4>주제</h4>
+              <ul>{blog.categories.map((c) => (
+                <li key={c}><Link href={`/?cat=${encodeURIComponent(c)}`}>{c}</Link></li>
+              ))}</ul>
+            </div>
+            <div>
+              <h4>바로 가기</h4>
+              <ul>
+                <li><Link href="/">글 목록</Link></li>
+                <li><Link href="/about">소개</Link></li>
+                <li><a href={LANDING_URL}>마이키 소개 · 내 계획 점검해보기</a></li>
+                <li><a href="/rss.xml">RSS 구독</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>{blog.name} · 글은 예약한 시간에 자동으로 공개돼요</span>
+            <span>없는 수치나 경험은 만들지 않아요</span>
+          </div>
+        </div></footer>
       </body>
     </html>
   );

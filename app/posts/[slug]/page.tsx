@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { blogConfig, readingMinutes, displayDate, siteUrl, LANDING_URL } from "@/lib/blog";
+import { blogConfig, readingMinutes, displayDate, siteUrl, thumbBackground, LANDING_URL } from "@/lib/blog";
 import { getVisiblePost, listVisiblePosts } from "@/lib/server";
 import { renderMarkdown } from "@/lib/markdown";
 
@@ -36,15 +36,29 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   return (
     <article className="post">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <span className="badge">{post.category}</span>
-      <h1>{post.title}</h1>
-      <p className="meta">{displayDate(post)} · 약 {readingMinutes(post.body)}분 · {blog.name}</p>
-      <div dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
-      <div className="landing-cta">내 계획도 점검해보기 — <a href={LANDING_URL}>마이키 소개 페이지에서 샘플 결과 보기</a></div>
-      <p>
-        {prev && <><Link href={`/posts/${prev.slug}`}>← 이전 글: {prev.title}</Link><br /></>}
-        {next && <Link href={`/posts/${next.slug}`}>다음 글: {next.title} →</Link>}
-      </p>
+      <Link className="back-link" href="/">← 글 목록으로</Link>
+      <div className="post-hero" style={{ background: thumbBackground(blog, post.category) }}>
+        <span className="thumb-mark" aria-hidden="true">{post.category.slice(0, 1)}</span>
+        <span className="badge">{post.category}</span>
+        <h1>{post.title}</h1>
+        <p className="lead">{post.description}</p>
+        <p className="meta">{displayDate(post)} · 약 {readingMinutes(post.body)}분 읽기 · {blog.name}</p>
+      </div>
+      <div className="post-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
+      {post.tags?.length > 0 && (
+        <div className="tags">{post.tags.map((t) => <span key={t} className="tag">#{t}</span>)}</div>
+      )}
+      <div className="landing-cta"><span>내 계획도 점검해보기 — <a href={LANDING_URL}>마이키 소개 페이지에서 샘플 결과 보기</a></span></div>
+      {(prev || next) && (
+        <nav className="prev-next" aria-label="이전 글과 다음 글">
+          {prev ? (
+            <Link href={`/posts/${prev.slug}`}><span className="dir">← 이전 글</span><span className="ttl">{prev.title}</span></Link>
+          ) : <span />}
+          {next && (
+            <Link href={`/posts/${next.slug}`}><span className="dir">다음 글 →</span><span className="ttl">{next.title}</span></Link>
+          )}
+        </nav>
+      )}
     </article>
   );
 }

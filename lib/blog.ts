@@ -52,3 +52,13 @@ export function displayDate(p: Post): string {
   if (!d) return "";
   return new Date(d).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Seoul" });
 }
+
+const BASE_HUE: Record<string, number> = { "fail-lab": 36, "ai-guide": 214, spending: 142 };
+export function categoryHue(blog: BlogConfig, category: string): number {
+  const i = Math.max(0, blog.categories.indexOf(category));
+  return ((BASE_HUE[blog.id] ?? 210) + i * 53) % 360;
+}
+export function thumbBackground(blog: BlogConfig, category: string): string {
+  const h = categoryHue(blog, category);
+  return `linear-gradient(135deg, hsl(${h} 88% 56%) 0%, hsl(${(h + 42) % 360} 85% 42%) 100%)`;
+}
