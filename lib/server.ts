@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 import { blogConfig, isVisible, type Post } from "./blog";
+import { scheduledPosts } from "./scheduled-posts";
 
 const TABLE = process.env.POSTS_TABLE || "blog_posts";
 export function supabaseReady(): boolean {
@@ -13,14 +14,33 @@ function headers() {
 function base() { return `${(process.env.SUPABASE_URL || "").replace(/\/$/, "")}/rest/v1/${TABLE}`; }
 
 export async function listVisiblePosts(): Promise<Post[]> {
-  if (!supabaseReady()) return [];
   const blog = blogConfig();
-  const now = new Date().toISOString();
-  const q = `blog_id=eq.${encodeURIComponent(blog.id)}&or=(status.eq.published,and(status.eq.scheduled,publish_at.lte.${now}))&order=publish_at.desc.nullslast,created_at.desc&select=*`;
-  const res = await fetch(`${base()}?${q}`, { headers: headers(), cache: "no-store" });
-  if (!res.ok) return [];
-  const rows = (await res.json()) as Post[];
-  return rows.filter((p) => p.blog_id === blog.id && isVisible(p));
+  const now = new Date();
+  let rows: Post[] = [];
+  // Slugs that exist in the DB for this blog (any status): DB wins on duplicate,
+  // so a code-scheduled post with the same slug is hidden even if the DB row
+  // is still draft/scheduled. Falls back to visible rows if that query fails.
+  let dbSlugs = new Set<string>();
+  if (supabaseReady()) {
+    const q = `blog_id=eq.${encodeURIComponent(blog.id)}&or=(status.eq.published,and(status.eq.scheduled,publish_at.lte.${now.toISOString()}))&order=publish_at.desc.nullslast,created_at.desc&select=*`;
+    const res = await fetch(`${base()}?${q}`, { headers: headers(), cache: "no-store" });
+    if (res.ok) {
+      rows = ((await res.json()) as Post[]).filter((p) => p.blog_id === blog.id && isVisible(p, now));
+      dbSlugs = new Set(rows.map((p) => p.slug));
+      const slugRes = await fetch(
+        `${base()}?blog_id=eq.${encodeURIComponent(blog.id)}&select=slug`,
+        { headers: headers(), cache: "no-store" },
+      );
+      if (slugRes.ok) {
+        for (const r of (await slugRes.json()) as { slug: string }[]) dbSlugs.add(r.slug);
+      }
+    }
+  }
+  const codePosts = scheduledPosts.filter(
+    (p) => p.blog_id === blog.id && !dbSlugs.has(p.slug) && isVisible(p, now),
+  );
+  const dateOf = (p: Post) => new Date(p.publish_at || p.published_at || p.created_at || 0).getTime();
+  return [...rows, ...codePosts].sort((a, b) => dateOf(b) - dateOf(a));
 }
 export async function getVisiblePost(slug: string): Promise<Post | null> {
   const posts = await listVisiblePosts();
