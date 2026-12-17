@@ -71,5 +71,12 @@ export function categoryHue(blog: BlogConfig, category: string): number {
 }
 export function thumbBackground(blog: BlogConfig, category: string): string {
   const h = categoryHue(blog, category);
-  return `linear-gradient(135deg, hsl(${h} 88% 56%) 0%, hsl(${(h + 42) % 360} 85% 42%) 100%)`;
+  // Layered gradient "image" thumbnail: glow + diagonal bands + base gradient.
+  // No external image files, so every card always has a thumbnail.
+  return [
+    `radial-gradient(circle at 85% 12%, hsla(${(h + 70) % 360} 95% 72% / .95) 0 18%, transparent 46%)`,
+    `radial-gradient(circle at 8% 96%, hsla(${h} 95% 78% / .75) 0 14%, transparent 42%)`,
+    `repeating-linear-gradient(115deg, rgba(255,255,255,.13) 0 14px, transparent 14px 34px)`,
+    `linear-gradient(135deg, hsl(${h} 88% 54%) 0%, hsl(${(h + 42) % 360} 85% 40%) 100%)`,
+  ].join(", ");
 }

@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic"; // v1: no cache, scheduled test first
 
 function Thumb({ blog, post, large }: { blog: BlogConfig; post: Post; large?: boolean }) {
   return (
-    <div className={large ? "thumb thumb-large" : "thumb"} style={{ background: thumbBackground(blog, post.category) }}>
+    <div className={large ? "thumb thumb-large" : "thumb"} role="img" aria-label={`${post.category} 썸네일: ${post.title}`} style={{ background: thumbBackground(blog, post.category) }}>
       <span className="thumb-mark" aria-hidden="true">{post.category.slice(0, 1)}</span>
       <span className="cat">{post.category}</span>
       <span className="t">{post.title}</span>
